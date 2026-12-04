@@ -77,12 +77,13 @@ jobs:
         with:
           args: /bin/sh -c "export DEBIAN_FRONTEND=noninteractive; apt-get update && apt-get upgrade --yes && apt-get install --yes --no-install-suggests --no-install-recommends ca-certificates curl build-essential pkg-config nasm gcc-aarch64-linux-gnu g++-aarch64-linux-gnu libc6-dev-arm64-cross gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf libc6-dev-armhf-cross && ./packages/ffmpeg/build-linux.sh"
 
-      - name: Display build information
+      - name: Display ffmpeg build information
         run: |
-          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -version
-          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -buildconf
-          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -demuxers
-          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -decoders
+          file packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/*
+          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -version || true
+          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -buildconf || true
+          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -demuxers || true
+          packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -decoders || true
 
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -98,7 +99,7 @@ jobs:
         with:
           args: /bin/sh -c "export DEBIAN_FRONTEND=noninteractive; apt-get update && apt-get upgrade --yes && apt-get install --yes --no-install-suggests --no-install-recommends ca-certificates curl build-essential cmake gcc-aarch64-linux-gnu g++-aarch64-linux-gnu libc6-dev-arm64-cross gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf libc6-dev-armhf-cross && ./packages/chromaprint/build-linux.sh"
 
-      - name: Display build information
+      - name: Display fpcalc build information
         run: |
           file packages/chromaprint/artifacts/opt/chromaprint/bin/fpcalc
           packages/chromaprint/artifacts/opt/chromaprint/bin/fpcalc -version || true
@@ -137,8 +138,9 @@ jobs:
         with:
           args: /bin/sh -c "apk add -U --no-cache bash curl xz alpine-sdk make nasm && ./packages/ffmpeg/build-linux-musl.sh"
 
-      - name: Display build information
+      - name: Display ffmpeg build information
         run: |
+          file packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/*
           packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -version
           packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -buildconf
           packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -demuxers
@@ -158,7 +160,7 @@ jobs:
         with:
           args: /bin/sh -c "apk add -U --no-cache bash curl xz alpine-sdk make cmake && ./packages/chromaprint/build-linux-musl.sh"
 
-      - name: Display build information
+      - name: Display fpcalc build information
         run: |
           file packages/chromaprint/artifacts/opt/chromaprint/bin/fpcalc
           packages/chromaprint/artifacts/opt/chromaprint/bin/fpcalc -version || true
@@ -200,8 +202,9 @@ jobs:
           ARCH: ${{ matrix.architecture }}
         run: ./packages/ffmpeg/build-mac.sh
 
-      - name: Display build information
+      - name: Display ffmpeg build information
         run: |
+          file packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/*
           packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -version
           packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -buildconf
           packages/ffmpeg/artifacts/ffmpeg-*/opt/ffmpeg/bin/ffmpeg -hide_banner -demuxers
@@ -219,7 +222,7 @@ jobs:
           ARCH: ${{ matrix.architecture }}
         run: ./packages/chromaprint/build-mac.sh
 
-      - name: Display build information
+      - name: Display fpcalc build information
         run: |
           otool -L packages/chromaprint/artifacts/opt/chromaprint/bin/fpcalc
           otool -l packages/chromaprint/artifacts/opt/chromaprint/bin/fpcalc
@@ -290,7 +293,7 @@ jobs:
           ARCH: ${{ matrix.architecture }}
         run: msys2 -c './packages/ffmpeg/build-windows.sh'
 
-      - name: Display build information
+      - name: Display ffmpeg build information
         if: runner.os == 'Windows'
         shell: bash
         run: |
