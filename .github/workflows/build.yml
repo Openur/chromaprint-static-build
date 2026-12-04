@@ -377,6 +377,9 @@ jobs:
     runs-on: ubuntu-26.04
     permissions:
       contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
     steps:
       - name: Download artifacts
@@ -401,6 +404,13 @@ jobs:
             tar -cJf release/$name.tar.xz -C $(dirname $dir) $name
           done
           ls -lha release/
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            packages/Openur.ChromaprintStatic.*.nupkg
+            artifacts/release/fpcalc-*
 
       - name: Create release
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
