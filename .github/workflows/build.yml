@@ -132,7 +132,7 @@ jobs:
 
       - name: Build ffmpeg
         if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
-        uses: docker://mirror.gcr.io/alpine:3.25.0
+        uses: docker://mirror.gcr.io/alpine:3.25.1
         env:
           ARCH: ${{ matrix.architecture }}
         with:
@@ -154,7 +154,7 @@ jobs:
           if-no-files-found: error
 
       - name: Build chromaprint
-        uses: docker://mirror.gcr.io/alpine:3.25.0
+        uses: docker://mirror.gcr.io/alpine:3.25.1
         env:
           ARCH: ${{ matrix.architecture }}
         with:
